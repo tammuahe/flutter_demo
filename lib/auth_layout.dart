@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_demo/auth_service.dart';
 import 'package:flutter_demo/home.dart';
+import 'package:flutter_demo/loading_indicator.dart';
 import 'package:flutter_demo/main.dart';
-import 'package:lottie/lottie.dart';
-
-
 
 class AuthLayout extends StatelessWidget {
   const AuthLayout({super.key, this.pageIfNotConnected});
@@ -20,13 +18,7 @@ class AuthLayout extends StatelessWidget {
           builder: (context, snapshot) {
             Widget widget;
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return SafeArea(
-                child: Center(
-                  child: Lottie.network(
-                    'https://lottie.host/9dbd1032-6366-49e9-847f-3c0569d29cc1/gcDqMe5UYa.lottie',
-                  ),
-                ),
-              );
+              return SafeArea(child: LoadingIndicator());
             } else if (snapshot.hasData) {
               widget = HomeScreen();
             } else {
